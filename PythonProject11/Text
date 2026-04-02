@@ -1,0 +1,134 @@
+# cursor.execute('''
+#     CREATE TABLE portfolio (
+#         id INTEGER UNIQUE PRIMARY KEY,
+#         uuid TEXT PRIMARY KEY,
+#         name TEXT,
+#         bio TEXT,
+#         github TEXT,
+#         telegram TEXT,
+#         avatar TEXT,
+#         skills TEXT
+#     );
+# ''')
+
+
+
+# @app.route('/portfolio/<uuid>')
+# def view_portfolio(uuid):
+#     cursor.execute("Select * from portfolio")
+#     result=cursor.fetchall()
+
+    #     for s in skills_str.split(','):
+    #         s=s.strip()
+    #         if s:
+    #             skills.append(s)
+    # tool_icons=tool_icons,
+
+        # form=request.form
+        # name=request.form['name']
+        # bio=request.form['bio']
+        # github = request.form['github']
+        # telegram = request.form['telegram']
+        # skills = request.form['skills']
+        # uid = str(uuid.uuid4())
+        # avatar = request.files.get('avatar')
+        # avatar_filename = ''
+        # print(uid)
+        # if avatar and avatar.filename:
+        #     filename = secure_filename(f"{uid}_{avatar.filename}")
+        #     print(uid)
+        #     avatar_path = f"static/uploads/{filename}"
+        #     avatar.save(avatar_path)
+        #     # убираем "static/" — будет 'uploads/имя'
+        #     avatar_filename = avatar_path.replace("static/", "")
+        #     print(avatar_path)
+        #     github = form['github'].strip().replace('https://github.com/', '').replace('/', '')
+        #
+        # try:
+        #     print("1")
+
+
+
+
+
+
+        
+
+app=Flask(__name__)
+
+connection=sqlite3.connect( "portfolios.db",check_same_thread=False)
+cursor=connection.cursor()
+
+@app.route('/portfolio/<uuid>')
+def view_portfolio(uuid):
+    cursor.execute("Select * from portfolio")
+    result=cursor.fetchall()
+    c = connection.cursor()
+    c.execute('SELECT uuid FROM portfolio')
+    projects=[]
+
+
+@app.route('/')
+def index():
+    cursor.execute("Select * from portfolio")
+    result=cursor.fetchall()
+    c = connection.cursor()
+    c.execute('SELECT uuid, name, avatar, bio, skills FROM portfolio')
+    raw_data = c.fetchall()
+    print(result)
+
+    filter_skill=request.args.get('skill')
+    if filter_skill:
+        filter_skill=filter_skill.strip().lower()
+    else:
+        filter_skill=None
+
+    portfolios=[]
+    for uuid,name,avatar,bio,skills_str in raw_data:
+        skills=[s.strip() for s in skills_str.split(',') if s.strip]
+
+        skills_lower=[s.lower() for s in skills]
+
+        if filter_skill is None or filter_skill in skills_lower:
+            portfolios.append((uuid,name,avatar,bio,skills))
+
+    return render_template("all_portfolios.html", portfolios=portfolios,
+
+            current_skill=filter_skill or ''
+    )
+
+
+@app.route('/form')
+def form():
+    return render_template("form.html")
+
+@app.route('/generate',methods=['POST'])
+def generate_form():
+    if request.method=='POST':
+        print("!")
+
+        name = request.form['name']
+        github = request.form['github']
+        telegram = request.form['telegram']
+        avatar = request.files.get('photo')
+        uid = str(uuid.uuid4())
+        avatar_filename = ''
+        if avatar and avatar.filename:
+            filename = secure_filename(f"{uid}_{avatar.filename}")
+            avatar_path = f"static/uploads/{filename}"
+            avatar.save(avatar_path)
+            avatar_filename = avatar_path.replace("static/", "")
+            bio = request.form.get("bio","")
+            skills = request.form.get("skills","")
+
+        data = (uid, name, bio, github, telegram, avatar, skills)
+        print(data)
+        cursor.execute(''' INSERT INTO portfolio (uuid,name,bio, github, telegram, avatar, skills) VALUES (?, ?, ?, ?, ?, ?, ?) ''',data)
+        connection.commit()
+    return render_template('form.html', data )
+
+
+
+
+if __name__ == "__main__":
+    app.run()

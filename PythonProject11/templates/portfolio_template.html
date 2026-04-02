@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title> {{ portfolio.name }}| Портфолио</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Левая часть -->
+    <div class="profile">
+      <img src="/static/{{portfolio.avatar}}" alt="{{ portfolio.name }}">
+      <h1>{{portfolio.name}}</h1>
+      <p>{{portfolio.bio}}</p>
+      <div style="margin-top: 10px;">
+        <a href="https://t.me/dan_orlov" target="_blank" title="Открыть Telegram">
+          <span class="badge">{{portfolio.telegram}}</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Правая часть -->
+    <div class="info">
+      <h2>Навыки</h2>
+      <ul class="skills">
+          {% for skill in skills %}
+            <li>{{ skill }}</li>
+          {% endfor %}
+      </ul>
+
+      <h2>Инструменты</h2>
+      <ul>
+      {% for tech, icon in tool_icons.items() %}
+        {% if tech in skills %}
+        <li class="badge">{{ icon }} {{tech}}</li>
+        {% endif %}
+      {% endfor %}
+
+      </ul>
+
+      <h2>Проекты</h2>
+      <div class="projects">
+        <div class="project-box">
+          <h3>{{projects.title}}</h3>
+          <p>{{projects.description}}</p>
+          <a href="https://github.com/daniilorlov/weather-app" target="_blank">Перейти →</a>
+        </div>
+
+        <div class="project-box">
+          <h3>portfolio-site</h3>
+          <p>Личный сайт-портфолио. HTML, CSS, JS.</p>
+          <a href="https://github.com/daniilorlov/portfolio-site" target="_blank">Перейти →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

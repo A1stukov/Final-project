@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Создание портфолио</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <h1 class="form-title">Создай своё портфолио</h1>
+    <form action="/generate" method="POST" enctype="multipart/form-data">
+        <label>Name:</label><br>
+        <input type="text" name="name" required><br>
+
+        <label>Bio:</label>
+        <textarea rows="5" name="bio"></textarea><br>
+
+        <label>Skills:</label>
+        <textarea rows="3" name="skills" required></textarea><br>
+
+        <label>Github:</label><br>
+        <input type="text" name="github" required><br>
+
+        <label>Telegram:</label><br>
+        <input type="text" name="telegram"><br>
+
+        <label>Photo:</label><br>
+        <input type="file" name="photo" required><br>
+        <button>Create</button>
+    </form>
+
+</body>
+</html>
